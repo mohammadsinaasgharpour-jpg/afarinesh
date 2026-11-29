@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - name: Check every PHP file parses
+        run: find php library-php -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
       - name: Commit the newly due articles
         run: |
           git add -A public content
