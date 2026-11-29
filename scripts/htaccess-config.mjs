@@ -41,6 +41,8 @@ ErrorDocument 404 /404.html
 
   # clean URLs: /careers.html redirects to /careers, and /careers serves careers.html
   RewriteRule ^index\\.html$ / [R=301,L]
+  # /en is the English home page (en.html) even though the folder en/ holds the English inner pages
+  RewriteRule ^en/?$ en.html [END]
   RewriteCond %{THE_REQUEST} \\s/+([^.?\\s]+)\\.html[\\s?] [NC]
   RewriteRule ^ /%1 [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f

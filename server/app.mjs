@@ -101,6 +101,11 @@ export function createApp({ publicDir, dataDir, logger = console, rateLimit, tru
     if (file !== root && !file.startsWith(root + sep)) return send(res, 403, "Forbidden");
 
     let info = await stat(file).catch(() => null);
+    // /en is en.html although the folder en/ exists (it holds the English inner pages)
+    if (info?.isDirectory() && !extname(file) && !decoded.endsWith("/")) {
+      const page = await stat(`${file}.html`).catch(() => null);
+      if (page) { file = `${file}.html`; info = page; }
+    }
     // clean URLs: /careers serves careers.html (as on Vercel)
     if (!info && !extname(file)) { const html = `${file}.html`; info = await stat(html).catch(() => null); if (info) file = html; }
     if (info?.isDirectory()) { file = join(file, "index.html"); info = await stat(file).catch(() => null); }

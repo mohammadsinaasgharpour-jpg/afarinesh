@@ -4,6 +4,7 @@
 // from index.html.
 import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { existsSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 
@@ -46,7 +47,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const dir = new URL("content/pages/", root);
   // content/pages/blog/<slug>.html becomes public/blog/<slug>.html, served at /blog/<slug>
   for (const name of (await readdir(dir, { recursive: true })).map((f) => f.split("\\").join("/")).filter((f) => f.endsWith(".html"))) {
-    const html = renderPage(await readFile(new URL(name, dir), "utf8"), blocks);
+    let html = renderPage(await readFile(new URL(name, dir), "utf8"), blocks);
+    // a page with an English twin links to it instead of the English home page
+    const twin = `content/pages-en/${name}`;
+    if (!name.includes("/") && existsSync(new URL(twin, root))) html = html.split('href="/en" hreflang="en"').join(`href="/en/${name.slice(0, -5)}" hreflang="en"`);
     if (name.includes("/")) await mkdir(new URL(`public/${name.slice(0, name.lastIndexOf("/"))}/`, root), { recursive: true });
     await writeFile(new URL(`public/${name}`, root), html);
     console.log(`rendered ${name}`);
