@@ -92,6 +92,11 @@ $copied = 0;
 copy_tree("$top/public", WEB_ROOT, $copied);
 copy_tree("$top/php", WEB_ROOT, $copied);
 copy_tree("$top/library-php", WEB_ROOT . '/library', $copied);
+// a blog article taken out of the repository leaves the host too, or it stays online and in the sitemap
+$removed = 0;
+foreach (glob(WEB_ROOT . '/blog/*.html') ?: [] as $page) {
+  if (!is_file("$top/public/blog/" . basename($page)) && @unlink($page)) $removed++;
+}
 remove_tree($tmp);
 // endpoints taken out of the site are removed from the host too
 foreach (['api/transcribe.php', 'api/geocode.php', 'sitemap.xml'] as $gone) @unlink(WEB_ROOT . "/$gone");
@@ -101,4 +106,4 @@ $edited = reapply_edits();
 // PHP keeps compiled scripts in memory; without this, a changed file can run next to an old copy of another
 if (function_exists('opcache_reset')) opcache_reset();
 if ($sha) @file_put_contents(STATE, json_encode(['sha' => $sha, 'at' => gmdate('c')]));
-out(200, ['ok' => true, 'files' => $copied, 'edited' => $edited, 'commit' => $sha ?: null]);
+out(200, ['ok' => true, 'files' => $copied, 'removed' => $removed, 'edited' => $edited, 'commit' => $sha ?: null]);

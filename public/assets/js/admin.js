@@ -140,8 +140,33 @@ $("#save-google").addEventListener("click", async () => {
   } catch { $("#google-saved").textContent = "نام فایل باید مثل google0123456789abcdef.html باشد."; }
 });
 
+async function loadPasswordForm() {
+  try {
+    const { needsCurrent } = await api("/api/admin?action=password");
+    $("#pw-current-row").hidden = !needsCurrent;
+    $("#pw-current").required = needsCurrent;
+  } catch {}
+}
+$("#pw-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const state = $("#pw-state");
+  const next = $("#pw-next").value;
+  if (next !== $("#pw-again").value) { state.textContent = "رمز تازه و تکرارش یکی نیستند."; return; }
+  if (next.length < 10) { state.textContent = "رمز تازه دست‌کم ۱۰ نویسه باشد."; return; }
+  state.textContent = "در حال ذخیره…";
+  try {
+    await api("/api/admin?action=password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ current: $("#pw-current").value, next }) });
+    e.target.reset();
+    state.textContent = "رمز تازه ذخیره شد ✓ از این به بعد با همین رمز وارد شوید. دستگاه‌های دیگر از پنل خارج شدند.";
+    loadPasswordForm();
+  } catch (err) {
+    state.textContent = { wrong_password: "رمز فعلی درست نیست.", too_short: "رمز تازه دست‌کم ۱۰ نویسه باشد.", same_password: "رمز تازه با رمز فعلی یکی است.", too_many_attempts: "چند بار پشت سر هم امتحان شد؛ ۱۵ دقیقه بعد دوباره امتحان کنید." }[err.message] || "ذخیره نشد؛ دوباره امتحان کنید.";
+  }
+});
+
 async function load() {
   loadSettings();
+  loadPasswordForm();
   const body = await api("/api/admin");
   all = body.records || [];
   total = body.total ?? all.length;

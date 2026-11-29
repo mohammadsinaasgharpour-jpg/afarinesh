@@ -114,7 +114,7 @@ function card(a, { big = false, level = 2 } = {}) {
           <p class="post-cat">${esc(CATEGORIES[a.category])}</p>
           <${h} class="post-card-title"><a href="/blog/${a.slug}">${esc(a.title)}</a></${h}>
           <p class="post-card-text">${esc(a.description)}</p>
-          <p class="post-meta"><time datetime="${a.date}">${esc(a.dateFa)}</time> · ${fa(a.minutes)} دقیقه مطالعه</p>
+          <p class="post-meta"><time datetime="${a.date}">${esc(a.dateFa)}</time> &rlm;·&rlm; ${fa(a.minutes)} دقیقه مطالعه</p>
         </div>
       </article>`;
 }
@@ -172,7 +172,7 @@ export function renderArticle(a, all) {
       <p class="post-cat"><a href="/blog/#${a.category}">${esc(CATEGORIES[a.category])}</a></p>
       <h1 class="post-title">${esc(a.title)}</h1>
       <p class="lede">${esc(a.lede)}</p>
-      <p class="post-meta"><span>نوشته‌ی ${SCHOOL}</span> · <time datetime="${a.date}">${esc(a.dateFa)}</time> · ${fa(a.minutes)} دقیقه مطالعه</p>
+      <p class="post-meta"><span>نوشته‌ی ${SCHOOL}</span> &rlm;·&rlm; <time datetime="${a.date}">${esc(a.dateFa)}</time> &rlm;·&rlm; ${fa(a.minutes)} دقیقه مطالعه</p>
     </div>
     <figure class="post-cover wrap"><img src="${image}" srcset="${cover(a, "640")} 640w, ${image} 1280w" sizes="(max-width: 1180px) 100vw, 1180px" width="1280" height="720" alt="${esc(coverAlt(a))}" fetchpriority="high"></figure>
   </header>
@@ -192,14 +192,14 @@ ${withPhoto(a)}
     </div>
   </div>
   </article>
-  <section class="section related" aria-labelledby="rel-h">
+${related.length ? `  <section class="section related" aria-labelledby="rel-h">
     <div class="wrap">
       <h2 id="rel-h" class="related-h">مطالب مرتبط</h2>
       <div class="post-grid">${related.map((o) => card(o, { level: 3 })).join("")}
       </div>
       <p class="related-all"><a href="/blog/">همه‌ی مطالب وبلاگ ‹</a></p>
     </div>
-  </section>
+  </section>` : ""}
 </main>
 ` + tail;
 }

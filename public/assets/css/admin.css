@@ -64,3 +64,6 @@ dd a { color: var(--sky); font-weight: 700; }
 .ed-what { font-weight: 800; margin-inline-end: 6px; }
 #ed-frame { width: 100%; height: 78vh; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .danger { color: var(--brick) !important; border-color: var(--brick) !important; }
+.pw-form { display: grid; gap: 8px; max-width: 360px; }
+.pw-form label { display: grid; gap: 4px; }
+.pw-form label[hidden] { display: none; }

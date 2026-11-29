@@ -102,16 +102,23 @@ function fa_time(string $iso): string {
  * notification never loses a form.
  */
 function notify_staff(string $text): bool {
-  $body = json_encode(['text' => $text, 'ts' => time()], JSON_UNESCAPED_UNICODE);
-  $ch = curl_init(relay_url('relay'));
-  curl_setopt_array($ch, [
-    CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10, CURLOPT_HTTPHEADER => relay_headers($body),
-  ]);
-  curl_exec($ch);
-  $ok = curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
-  curl_close($ch);
-  return $ok;
+  // the link from this host to Vercel drops now and then: one retry, so a sign-in code is not lost to a single hiccup
+  for ($try = 0; $try < 2; $try++) {
+    $body = json_encode(['text' => $text, 'ts' => time()], JSON_UNESCAPED_UNICODE);
+    $ch = curl_init(relay_url('relay'));
+    curl_setopt_array($ch, [
+      CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true,
+      CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10, CURLOPT_HTTPHEADER => relay_headers($body),
+    ]);
+    curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($status === 200) return true;
+    // a refused signature or a missing setting will not fix itself on a second try
+    if ($status >= 400 && $status < 500) break;
+    error_log("afarinesh: Telegram relay answered $status");
+  }
+  return false;
 }
 
 function relay_url(string $name): string {

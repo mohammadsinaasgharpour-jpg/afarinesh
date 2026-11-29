@@ -21,7 +21,7 @@ const options = (from, to, pad = 0) => Array.from({ length: Math.abs(to - from) 
 export function sharedBlocks(index) {
   const header = between(index, '<header class="site-header"', "</header>", "header")
     // section links point back to the home page
-    .replace(/href="#(\w+)"/g, 'href="/#$1"');
+    .replace(/(<a\b[^>]*?\shref=)"#([\w-]+)"/g, '$1"/#$2"');
   return {
     "theme-script": between(index, "<script>(function(){var t;", "</script>", "theme-script"),
     sprite: between(index, '<svg width="0" height="0" class="sprite"', "</svg>\n", "sprite").trimEnd(),
