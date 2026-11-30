@@ -222,8 +222,8 @@ export function renderIndex(all, upcoming = []) {
   const [first, ...rest] = all;
   const cats = Object.entries(CATEGORIES).filter(([k]) => all.some((a) => a.category === k));
   return head({
-    title: "وبلاگ دبیرستان آفرینش شیراز | راهنمای والدین و دانش‌آموزان دوره اول متوسطه",
-    description: "وبلاگ دبیرستان غیردولتی آفرینش شیراز: راهنمای انتخاب مدرسه، پیش‌ثبت‌نام و آزمون‌ها، روش مطالعه، نوجوانی، سلامت و مهارت‌های پژوهشی برای والدین و دانش‌آموزان پایه‌های هفتم تا نهم.",
+    title: "وبلاگ دبیرستان آفرینش شیراز | راهنمای والدین دوره اول متوسطه",
+    description: "وبلاگ دبیرستان غیردولتی آفرینش شیراز: انتخاب مدرسه، پیش‌ثبت‌نام، روش مطالعه، نوجوانی و سلامت، برای والدین و دانش‌آموزان پایه‌های هفتم تا نهم.",
     url, type: "website", image: first ? cover(first, "1280") : "/assets/img/og-cover.jpg",
     extraHead: first ? `<link rel="preload" as="image" imagesrcset="${cover(first, "640")} 640w, ${cover(first, "1280")} 1280w" imagesizes="(max-width: 860px) 100vw, 60vw" fetchpriority="high">\n` : "",
     extraLd: [

@@ -59,11 +59,12 @@ export function translate(html, dict, missing = new Set()) {
   const t = (s) => {
     const k = s.trim();
     if (!FA.test(k) || KEEP.has(k)) return s;
-    // a teacher's photo: "name، role دبیرستان آفرینش شیراز"
-    const who = k.match(/^(.+?)، (.+) دبیرستان آفرینش شیراز$/);
-    if (who && who[1] in dict && who[2] in dict) return s.replace(k, `${dict[who[1]]}, ${dict[who[2]]} at Afarinesh High School, Shiraz`);
-    if (!(k in dict)) { missing.add(k); return s; }
-    return s.replace(k, dict[k]);
+    if (k in dict) return s.replace(k, dict[k]);
+    // a teacher's photo: "name، role"
+    const who = k.match(/^(.+?)، (.+)$/);
+    if (who && who[1] in dict && who[2] in dict) return s.replace(k, `${dict[who[1]]}, ${dict[who[2]]}`);
+    missing.add(k);
+    return s;
   };
   // keep scripts and the icon sprite as they are
   const parts = html.split(/(<script[\s\S]*?<\/script>|<svg width="0"[\s\S]*?<\/svg>)/);
