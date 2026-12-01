@@ -28,9 +28,13 @@ let kind = "preRegistration";
 /** What was typed in an open record when the session ran out; put back after signing in again. */
 let unsaved = null;
 
+const FIREWALL = "فایروال هاست این دستگاه را موقتاً مسدود کرده است. صفحه‌ی سایت را دوباره باز کنید، در صفحه‌ی بررسی روی «من ربات نیستم» بزنید و دوباره امتحان کنید.";
 const api = async (url, options = {}) => {
   const res = await fetch(url, { credentials: "same-origin", ...options });
+  // the host firewall (BitNinja) answers a blocked device with its own HTML page instead of the API
+  const firewall = !(res.headers.get("content-type") || "").includes("json") && (res.status === 403 || res.status === 503);
   const body = await res.json().catch(() => ({}));
+  if (firewall) throw Object.assign(new Error("firewall"), { status: res.status, body });
   if (res.status === 401 && !url.includes("action=login")) sessionEnded();
   if (!res.ok) throw Object.assign(new Error(body.error || "error"), { status: res.status, body });
   return body;
@@ -194,7 +198,7 @@ async function signIn(body, field) {
     field.value = "";
     await load();
   } catch (err) {
-    $("#login-error").textContent = err.status === 429 ? "چند بار اشتباه وارد شد؛ ۱۵ دقیقه بعد دوباره امتحان کنید."
+    $("#login-error").textContent = err.message === "firewall" ? FIREWALL : err.status === 429 ? "چند بار اشتباه وارد شد؛ ۱۵ دقیقه بعد دوباره امتحان کنید."
       : err.message === "code_expired" ? "این کد دیگر کار نمی‌کند؛ کد تازه بخواهید." : body.code ? "کد نادرست است." : "رمز نادرست است.";
   }
 }
@@ -209,7 +213,10 @@ $("#send-code").addEventListener("click", async () => {
     $("#code-sent").textContent = "کد به کانال تلگرام کارکنان فرستاده شد؛ تا ۱۰ دقیقه کار می‌کند.";
     $("#code").focus();
   } catch (err) {
-    $("#login-error").textContent = err.status === 429 ? "چند کد پشت سر هم خواسته شد؛ ۱۵ دقیقه بعد دوباره امتحان کنید." : "کد فرستاده نشد؛ کمی بعد دوباره امتحان کنید یا با رمز وارد شوید.";
+    $("#login-error").textContent = err.message === "firewall" ? FIREWALL
+      : err.status === 429 ? "چند کد پشت سر هم خواسته شد؛ ۱۵ دقیقه بعد دوباره امتحان کنید."
+      : err.message === "telegram_unavailable" ? "سرور به تلگرام نرسید و کد فرستاده نشد؛ چند دقیقه بعد دوباره امتحان کنید یا با رمز وارد شوید."
+      : "کد فرستاده نشد؛ کمی بعد دوباره امتحان کنید یا با رمز وارد شوید.";
   }
   setTimeout(() => { btn.disabled = false; }, 30000);
 });
@@ -217,5 +224,5 @@ $("#logout").addEventListener("click", async () => { await api("/api/admin?actio
 load().catch((err) => {
   show("login");
   if (err.status === 401) $("#login-error").textContent = "";
-  else $("#login-error").textContent = "ارتباط با سرور برقرار نشد.";
+  else $("#login-error").textContent = err.message === "firewall" ? FIREWALL : "ارتباط با سرور برقرار نشد.";
 });

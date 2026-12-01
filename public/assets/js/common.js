@@ -497,6 +497,10 @@ export function createFormController({ form, validate, review, success, draftKey
         body: JSON.stringify(pending),
         signal: timeoutSignal(15000),
       });
+      // the host firewall (BitNinja) answers a blocked device with its own HTML page; the form is kept as typed
+      if ((res.status === 403 || res.status === 503) && !(res.headers.get("content-type") || "").includes("json")) {
+        throw new Error(`سامانه‌ی امنیتی سایت این دستگاه را موقتاً بررسی می‌کند. صفحه را دوباره باز کنید، روی «من ربات نیستم» بزنید و دوباره ارسال کنید، یا با ${SCHOOL_PHONE} تماس بگیرید.`);
+      }
       const body = await res.json().catch(() => ({}));
       if (res.status === 422 && body.errors) { showAllErrors(body.errors); throw new Error("چند مورد نیاز به اصلاح دارد."); }
       if (res.status === 429 && body.error === "duplicate") throw new Error("این اطلاعات به‌تازگی ثبت شده است؛ نیازی به ارسال دوباره نیست.");
