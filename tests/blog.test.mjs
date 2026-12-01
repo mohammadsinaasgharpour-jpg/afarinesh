@@ -34,7 +34,8 @@ test("every published article is built with its own canonical, description, one 
 });
 
 test("a year of weekly articles is scheduled, one per Saturday", async () => {
-  const later = (await loadArticles()).filter((a) => a.date > "2026-11-23").map((a) => a.date).sort();
+  // a guide marked "extra" can appear between the weekly ones without moving the schedule
+  const later = (await loadArticles()).filter((a) => a.date > "2026-11-23" && !a.extra).map((a) => a.date).sort();
   assert.ok(later.length >= 52);
   assert.equal(later[0], "2026-11-28", "the blog starts on Saturday 7 Azar 1405");
   for (let i = 1; i < later.length; i++) assert.equal((Date.parse(later[i]) - Date.parse(later[i - 1])) / 864e5, 7, later[i]);

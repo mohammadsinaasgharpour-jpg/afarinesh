@@ -134,7 +134,7 @@ ${JSON.stringify({
   geo: { "@type": "GeoCoordinates", latitude: 29.6368, longitude: 52.5353 },
   openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"], opens: "07:00", closes: "14:00" },
   keywords: "Afarinesh High School, Afarinesh School Shiraz, private school Shiraz, research-based high school, high school in Shiraz",
-  sameAs: ["https://www.instagram.com/afarinesh_sch/"],
+  sameAs: ["https://www.instagram.com/afarinesh_sch/","https://neshan.org/maps/places/dee33c89ad87f5bc57d08036243c597c","https://balad.ir/p/%D8%AF%D8%A8%DB%8C%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%BA%DB%8C%D8%B1%D8%AF%D9%88%D9%84%D8%AA%DB%8C-%D8%A2%D9%81%D8%B1%DB%8C%D9%86%D8%B4-shiraz_school-2do69Qsqqnsagj","https://balad.ir/p/%D8%AF%D8%A8%DB%8C%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D9%BE%D8%B3%D8%B1%D8%A7%D9%86%D9%87-%D8%A2%D9%81%D8%B1%DB%8C%D9%86%D8%B4_school-2R6X4v5YQNu9hL","https://gama.ir/schools/6127/%D8%A2%D9%81%D8%B1%DB%8C%D9%86%D8%B4","https://www.madresane.com/4466_%D8%A2%D9%81%D8%B1%DB%8C%D9%86%D8%B4","https://hamkelasi.co/pedia/school/%D8%AF%D8%A8%DB%8C%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%AF%D9%88%D8%B1%D9%87-%D8%A7%D9%88%D9%84-%D9%BE%D8%B3%D8%B1%D8%A7%D9%86%D9%87-%D8%A2%D9%81%D8%B1%DB%8C%D9%86%D8%B4-%D8%B4%D9%8A%D8%B1%D8%A7%D8%B2/"],
 }).replace(/</g, "\\u003c")}
 </script>
 <script type="application/ld+json">

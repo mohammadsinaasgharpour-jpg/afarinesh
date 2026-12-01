@@ -300,7 +300,7 @@ export function homeTeaser(all) {
         <p>راهنمای خانواده‌ها برای انتخاب مدرسه، ثبت‌نام، درس خواندن و نوجوانی؛ هر هفته یک مطلب تازه.</p>
       </div>
       <ul class="home-posts" role="list">${all.slice(0, 3).map((a) => `
-        <li><a href="/blog/${a.slug}"><img src="${cover(a, "640")}" width="640" height="360" alt="${esc(coverAlt(a))}" loading="lazy" decoding="async"><span class="home-post-cat">${esc(CATEGORIES[a.category])}</span><span class="home-post-title">${esc(a.title)}</span></a></li>`).join("")}
+        <li><a href="/blog/${a.slug}"><img src="${cover(a, "640")}" width="640" height="360" alt="${esc(coverAlt(a))}" loading="lazy" decoding="async"><span class="home-post-body"><span class="home-post-cat">${esc(CATEGORIES[a.category])}</span> <span class="home-post-title">${esc(a.title)}</span> <span class="home-post-text">${esc(a.description)}</span> <span class="home-post-meta"><time datetime="${a.date}">${esc(a.dateFa)}</time> &rlm;·&rlm; ${fa(a.minutes)} دقیقه مطالعه</span></span></a></li>`).join("")}
       </ul>
       <p class="home-blog-all"><a class="btn btn-ghost" href="/blog/">همه‌ی مطالب وبلاگ</a></p>
     </div>

@@ -589,6 +589,29 @@ grid-template-columns: minmax(0, 1fr); min-width: 0; justify-items: center; alig
 .is-swipe .teacher-edu { justify-items: start; }
 .is-swipe .teacher-name { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.5rem); }
 }
+.home-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin: 0; padding: 0; list-style: none; }
+.home-posts li { display: flex; }
+.home-posts a { display: grid; grid-template-rows: auto 1fr; width: 100%; overflow: hidden; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform var(--dur-slow) var(--ease), box-shadow var(--dur-slow) var(--ease); }
+.home-posts img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--line); }
+.home-post-body { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4) var(--s5) var(--s5); }
+.home-post-cat { font-size: var(--t-sm); font-weight: 800; color: var(--brick); }
+.home-post-title { font-size: 1.2rem; font-weight: 850; line-height: 1.6; }
+.home-post-text { color: var(--ink-2); line-height: 1.9; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.home-post-meta { margin-top: auto; padding-top: var(--s2); color: var(--ink-2); font-size: var(--t-sm); }
+.home-posts li:only-child { grid-column: 1 / -1; }
+.home-posts li:only-child a { grid-template-rows: none; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); box-shadow: 6px 6px 0 var(--rule); border: 0; }
+.home-posts li:only-child img { height: 100%; min-height: 300px; }
+.home-posts li:only-child .home-post-body { justify-content: center; padding: var(--s6); }
+.home-posts li:only-child .home-post-title { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+.home-blog-all { margin: var(--s5) 0 0; }
+@media (hover: hover) { .home-posts a:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(6, 20, 31, .35); } .home-posts a:hover .home-post-title { color: var(--sky-text); } }
+@media (max-width: 1000px) { .home-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+.home-posts { grid-template-columns: 1fr; gap: var(--s4); }
+.home-posts li:only-child a { grid-template-columns: 1fr; box-shadow: 4px 4px 0 var(--rule); }
+.home-posts li:only-child img { min-height: 0; height: auto; }
+.home-posts li:only-child .home-post-body { padding: var(--s4) var(--s5) var(--s5); }
+}
 .faq { display: grid; gap: var(--s3); }
 .faq details { border-radius: var(--r); overflow: hidden; border: 2px solid var(--rule); }
 .faq summary {
