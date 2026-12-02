@@ -488,10 +488,25 @@ button, input, textarea { font: inherit; color: inherit; }
 .approach-values li { padding: var(--s2) var(--s4); border-radius: 999px; background: var(--pale); color: var(--ink); font-weight: 700; font-size: .98rem; }
 .approach-quote { margin: var(--s5) 0 0; padding: var(--s4) var(--s5); border-inline-start: 4px solid var(--sun); border-radius: var(--r-sm); background: var(--paper); }
 .split-solo .split-text .approach-quote p { margin: 0; max-width: none; font-family: var(--display); font-weight: 400; font-size: var(--t-lg); line-height: 1.7; color: var(--ink); }
-.approach-photo { margin: var(--s5) 0 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-sm); background: var(--line); }
-.approach-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .split-solo .split-text .approach-side .approach-label { margin: var(--s4) 0 0; padding: 0; border: 0; background: none; font-size: 1rem; color: var(--ink-2); font-weight: 700; }
-@media (min-width: 1000px) { .approach-photo { margin-top: 0; } .approach-main > p { margin-bottom: 0; } }
+@media (min-width: 1000px) { .approach-main > p { margin-bottom: 0; } }
+/* a book that turns slowly in 3D, drawn with CSS only */
+.book3d { position: relative; display: grid; place-items: center; height: 300px; margin-top: var(--s4); perspective: 900px; }
+.book3d-body { --w: 170px; --h: 230px; --d: 34px; position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; animation: book-turn 14s linear infinite; }
+.book3d-body > div { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; }
+.book3d-front { display: grid; place-content: center; justify-items: center; gap: 6px; padding: var(--s4); text-align: center; color: #fff; background: linear-gradient(150deg, #16789c, #0e2a3f); box-shadow: inset 6px 0 0 rgba(0, 0, 0, .25); transform: translateZ(calc(var(--d) / 2)); }
+.book3d-front img { width: 64px; height: 64px; padding: 6px; border-radius: 12px; background: #fff; }
+.book3d-front b { font-family: var(--display); font-weight: 400; font-size: 1.9rem; color: #ffd166; }
+.book3d-front small { font-size: .78rem; opacity: .9; }
+.book3d-back { background: #0e2a3f; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.book3d-spine { width: var(--d) !important; inset: 0 auto 0 calc(var(--d) / -2) !important; border-radius: 4px !important; background: linear-gradient(90deg, #c6382c, #f2a516); transform: rotateY(-90deg); }
+.book3d-pages { width: var(--d) !important; inset: 3px auto 3px calc(var(--w) - var(--d) / 2 - 3px) !important; border-radius: 2px !important; background: repeating-linear-gradient(90deg, #fffdf6 0 2px, #e8e0cc 2px 3px); transform: rotateY(90deg); }
+.book3d-shadow { position: absolute; bottom: 14px; width: 150px; height: 18px; border-radius: 50%; background: radial-gradient(rgba(14, 42, 63, .35), transparent 70%); animation: book-shadow 14s linear infinite; }
+@keyframes book-turn { 0% { transform: rotateX(-8deg) rotateY(-30deg) translateY(0); } 25% { transform: rotateX(-8deg) rotateY(60deg) translateY(-10px); } 50% { transform: rotateX(-8deg) rotateY(150deg) translateY(0); } 75% { transform: rotateX(-8deg) rotateY(240deg) translateY(-10px); } 100% { transform: rotateX(-8deg) rotateY(330deg) translateY(0); } }
+@keyframes book-shadow { 0%, 50%, 100% { transform: scaleX(1); } 25%, 75% { transform: scaleX(.85); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .book3d-body { animation-duration: 40s; } .book3d-shadow { animation: none; } }
+.features > li { overflow: hidden; }
+.feature-pic { width: calc(100% + 2 * var(--s5)); max-width: none; height: 150px; margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s2); object-fit: cover; }
 @media (max-width: 640px) { #approach { padding-top: var(--s7) !important; } }
 .mondrian {
   display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(170px, auto);
@@ -1109,3 +1124,7 @@ html.lenis, html.lenis body { height: auto; }
 .lang-band .lang-chips { margin: var(--s3) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); }
 .lang-band .lang-chips li { padding: 4px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-weight: 700; font-size: var(--t-sm); }
 @media (max-width: 760px) { .lang-band-row { grid-template-columns: 1fr; } .lang-band .btn { justify-self: start; } }
+
+/* photos show a soft moving placeholder until they arrive */
+img.is-loading { background: linear-gradient(100deg, var(--line) 30%, color-mix(in srgb, var(--line) 40%, var(--surface)) 50%, var(--line) 70%) 0 0 / 300% 100%; animation: img-wait 1.3s linear infinite; }
+@keyframes img-wait { to { background-position: -150% 0; } }

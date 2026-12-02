@@ -57,7 +57,19 @@ export function toast(text, kind = "ok", ms = 5200) {
   }, ms);
 }
 
+/** Photos that are still arriving get a placeholder that shimmers, so the page never shows empty boxes. */
+function imagePlaceholders() {
+  for (const img of document.querySelectorAll("img")) {
+    if (img.complete && img.naturalWidth) continue;
+    img.classList.add("is-loading");
+    const done = () => img.classList.remove("is-loading");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  }
+}
+
 export function initChrome() {
+  imagePlaceholders();
   document.documentElement.classList.add("js");
   const contextBack = $("[data-context-back]");
   if (contextBack) {

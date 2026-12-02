@@ -470,10 +470,24 @@ margin-top: var(--s8); background: var(--rule); border-radius: 4px;
 .approach-values li { padding: var(--s2) var(--s4); border-radius: 999px; background: var(--pale); color: var(--ink); font-weight: 700; font-size: .98rem; }
 .approach-quote { margin: var(--s5) 0 0; padding: var(--s4) var(--s5); border-inline-start: 4px solid var(--sun); border-radius: var(--r-sm); background: var(--paper); }
 .split-solo .split-text .approach-quote p { margin: 0; max-width: none; font-family: var(--display); font-weight: 400; font-size: var(--t-lg); line-height: 1.7; color: var(--ink); }
-.approach-photo { margin: var(--s5) 0 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-sm); background: var(--line); }
-.approach-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .split-solo .split-text .approach-side .approach-label { margin: var(--s4) 0 0; padding: 0; border: 0; background: none; font-size: 1rem; color: var(--ink-2); font-weight: 700; }
-@media (min-width: 1000px) { .approach-photo { margin-top: 0; } .approach-main > p { margin-bottom: 0; } }
+@media (min-width: 1000px) { .approach-main > p { margin-bottom: 0; } }
+.book3d { position: relative; display: grid; place-items: center; height: 300px; margin-top: var(--s4); perspective: 900px; }
+.book3d-body { --w: 170px; --h: 230px; --d: 34px; position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; animation: book-turn 14s linear infinite; }
+.book3d-body > div { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; }
+.book3d-front { display: grid; place-content: center; justify-items: center; gap: 6px; padding: var(--s4); text-align: center; color: #fff; background: linear-gradient(150deg, #16789c, #0e2a3f); box-shadow: inset 6px 0 0 rgba(0, 0, 0, .25); transform: translateZ(calc(var(--d) / 2)); }
+.book3d-front img { width: 64px; height: 64px; padding: 6px; border-radius: 12px; background: #fff; }
+.book3d-front b { font-family: var(--display); font-weight: 400; font-size: 1.9rem; color: #ffd166; }
+.book3d-front small { font-size: .78rem; opacity: .9; }
+.book3d-back { background: #0e2a3f; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.book3d-spine { width: var(--d) !important; inset: 0 auto 0 calc(var(--d) / -2) !important; border-radius: 4px !important; background: linear-gradient(90deg, #c6382c, #f2a516); transform: rotateY(-90deg); }
+.book3d-pages { width: var(--d) !important; inset: 3px auto 3px calc(var(--w) - var(--d) / 2 - 3px) !important; border-radius: 2px !important; background: repeating-linear-gradient(90deg, #fffdf6 0 2px, #e8e0cc 2px 3px); transform: rotateY(90deg); }
+.book3d-shadow { position: absolute; bottom: 14px; width: 150px; height: 18px; border-radius: 50%; background: radial-gradient(rgba(14, 42, 63, .35), transparent 70%); animation: book-shadow 14s linear infinite; }
+@keyframes book-turn { 0% { transform: rotateX(-8deg) rotateY(-30deg) translateY(0); } 25% { transform: rotateX(-8deg) rotateY(60deg) translateY(-10px); } 50% { transform: rotateX(-8deg) rotateY(150deg) translateY(0); } 75% { transform: rotateX(-8deg) rotateY(240deg) translateY(-10px); } 100% { transform: rotateX(-8deg) rotateY(330deg) translateY(0); } }
+@keyframes book-shadow { 0%, 50%, 100% { transform: scaleX(1); } 25%, 75% { transform: scaleX(.85); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .book3d-body { animation-duration: 40s; } .book3d-shadow { animation: none; } }
+.features > li { overflow: hidden; }
+.feature-pic { width: calc(100% + 2 * var(--s5)); max-width: none; height: 150px; margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s2); object-fit: cover; }
 @media (max-width: 640px) { #approach { padding-top: var(--s7) !important; } }
 .mondrian {
 display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(170px, auto);
@@ -1009,7 +1023,9 @@ html.lenis, html.lenis body { height: auto; }
 .lang-band p { margin: 0; color: var(--ink-2); line-height: 2; }
 .lang-band .lang-chips { margin: var(--s3) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); }
 .lang-band .lang-chips li { padding: 4px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-weight: 700; font-size: var(--t-sm); }
-@media (max-width: 760px) { .lang-band-row { grid-template-columns: 1fr; } .lang-band .btn { justify-self: start; } }</style><!-- css:end -->
+@media (max-width: 760px) { .lang-band-row { grid-template-columns: 1fr; } .lang-band .btn { justify-self: start; } }
+img.is-loading { background: linear-gradient(100deg, var(--line) 30%, color-mix(in srgb, var(--line) 40%, var(--surface)) 50%, var(--line) 70%) 0 0 / 300% 100%; animation: img-wait 1.3s linear infinite; }
+@keyframes img-wait { to { background-position: -150% 0; } }</style><!-- css:end -->
 <link rel="modulepreload" href="/assets/js/validate.js">
 <link rel="modulepreload" href="/assets/js/search.js">
 <link rel="modulepreload" href="/assets/js/common.js">
@@ -1076,7 +1092,7 @@ html.lenis, html.lenis body { height: auto; }
    "name": "دبیرستان آفرینش چه مدرسه‌ای است و کجای شیراز است؟",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "دبیرستان غیردولتی آفرینش شیراز (که خیلی‌ها آن را مدرسه آفرینش، مدرسه غیردولتی آفرینش یا با نام قدیمی‌تر مدرسه‌های غیردولتی، «دبیرستان غیرانتفاعی آفرینش» می‌شناسند) یک دبیرستان پژوهش‌محور و پسرانه برای دوره اول متوسطه، پایه‌های هفتم، هشتم و نهم است. مدرسه از سال ۱۳۸۷ در چنچنه، خیابان نارون، نبش کوچه‌ی ۱۴ شیراز است و در میان مدرسه‌های غیردولتی شیراز با کلاس‌های ۱۵ تا ۱۷ نفره و کلاس‌های انتخابی پژوهشی، هنری، زبان و ورزشی شناخته می‌شود."
+    "text": "دبیرستان غیردولتی آفرینش شیراز (مدرسه آفرینش، دبیرستان غیرانتفاعی آفرینش) دبیرستانی پسرانه و پژوهش‌محور برای پایه‌های هفتم تا نهم است؛ از سال ۱۳۸۷ در چنچنه، خیابان نارون، نبش کوچه‌ی ۱۴."
    }
   },
   {
@@ -1124,7 +1140,7 @@ html.lenis, html.lenis body { height: auto; }
    "name": "دبیران آفرینش چه کسانی هستند؟",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "نام، سمت و مدرک تحصیلی همه‌ی دبیران و کادر مدرسه در بخش دبیران و کادر مدرسه آمده است. ریاضی در دو درس حساب و هندسه و علوم در دو درس فیزیک‌-شیمی و زیست‌-زمین تدریس می‌شود."
+    "text": "نام، سمت و مدرک تحصیلی همه‌ی دبیران و کادر مدرسه در بخش دبیران و کادر مدرسه آمده است."
    }
   },
   {
@@ -1345,7 +1361,7 @@ html.lenis, html.lenis body { height: auto; }
           <blockquote class="approach-quote"><p>دانش‌آموزی که با علاقه در فعالیتی شرکت کند، استعدادش واقعی و پایدار شکوفا می‌شود.</p></blockquote>
         </div>
         <div class="approach-side">
-          <figure class="approach-photo"><img src="/assets/img/school/library-640.webp" width="720" height="1280" loading="lazy" decoding="async" alt="قفسه‌های کتاب در کتابخانه‌ی دبیرستان آفرینش شیراز"></figure>
+          <div class="book3d" aria-hidden="true"><div class="book3d-body"><div class="book3d-front"><img src="/assets/img/logo-mark-96.webp" width="96" height="96" alt=""><b>آفرینش</b><small>پژوهش، هنر، زبان، ورزش</small></div><div class="book3d-pages"></div><div class="book3d-spine"></div><div class="book3d-back"></div></div><div class="book3d-shadow"></div></div>
           <p class="approach-label">کلاس‌های انتخابی که تا پایان سال ادامه دارند:</p>
           <ul class="approach-tiles" role="list" aria-label="کلاس‌های انتخابی">
             <li class="t-research"><a href="#programs"><svg class="ic"><use href="#i-robot"/></svg>پژوهشی</a></li>
@@ -1360,33 +1376,39 @@ html.lenis, html.lenis body { height: auto; }
 
     <ul class="wrap features" role="list">
       <li>
+        <img class="feature-pic" src="/assets/img/school/entrance-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="سردر و ورودی دبیرستان غیردولتی آفرینش شیراز با دیوار رنگی">
         <svg class="ic"><use href="#i-interview"/></svg><h3>سنجش و پذیرش</h3>
         <p>همه‌ی دانش‌آموزان ورودی، همراه با والدین، مصاحبه‌ی تخصصی دارند تا مدرسه و خانواده پیش از شروع سال همدیگر را بشناسند.</p>
         <ul class="trail steps-line" role="list" aria-label="مراحل پذیرش"><li>فرم</li><li>تماس</li><li>مصاحبه</li><li>نتیجه</li></ul>
         <a class="more" href="/pre-registration">شرایط و فرم پیش‌ثبت‌نام</a>
       </li>
       <li>
+        <img class="feature-pic" src="/assets/img/school/classroom-3-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="کلاس درس دبیرستان غیردولتی آفرینش با پرده‌ی سبز و میز دبیر">
         <svg class="ic"><use href="#i-teachers"/></svg><h3>دبیر متخصص هر درس</h3>
         <p>هر درس را دبیری با تحصیلات همان رشته درس می‌دهد؛ بسیاری از آن‌ها کارشناسی ارشد یا دکتری دارند و چند نفرشان بیش از ۳۰ سال سابقه‌ی تدریس.</p>
         <a class="more" href="#team">آشنایی با دبیران</a>
       </li>
       <li>
+        <img class="feature-pic" src="/assets/img/school/classroom-1-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="کلاس درس ۱۵ نفره‌ی دبیرستان آفرینش با صندلی‌های آبی و دیوارهای رنگی">
         <svg class="ic"><use href="#i-desks"/></svg><h3>کلاس‌های کم‌جمعیت</h3>
         <p>هر کلاس ۱۵ تا ۱۷ نفر؛ دبیر همه‌ی دانش‌آموزان را به اسم می‌شناسد، به پرسش هر کدام می‌رسد و پیشرفتشان را از نزدیک دنبال می‌کند.</p>
         <div class="seats" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </li>
       <li>
+        <img class="feature-pic" src="/assets/img/school/lab-doors-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="درهای دفتر نشریه، آزمایشگاه علوم و کتابخانه‌ی دبیرستان پژوهش‌محور آفرینش">
         <svg class="ic"><use href="#i-split"/></svg><h3>تدریس تفکیک‌شده</h3>
         <p>ریاضی در دو درس حساب و هندسه؛ علوم در دو درس فیزیک‌-شیمی و زیست‌-زمین.</p>
         <ul class="trail" role="list"><li>حساب</li><li>هندسه</li><li>فیزیک‌-شیمی</li><li>زیست‌-زمین</li></ul>
       </li>
       <li>
+        <img class="feature-pic" src="/assets/img/school/garden-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="باغچه‌ها و حیاط دبیرستان آفرینش شیراز در روز آفتابی">
         <svg class="ic"><use href="#i-counsel"/></svg><h3>سه مشاور تخصصی</h3>
         <p>مشاوره‌ی تحصیلی، بالینی و تغذیه در خود مدرسه؛ هم برای دانش‌آموز و هم برای خانواده. برای پرسش‌های پیش از ثبت‌نام هم می‌توانید درخواست تماس مشاور بدهید.</p>
         <ul class="trail" role="list"><li>تحصیلی</li><li>بالینی</li><li>تغذیه</li></ul>
         <a class="more" href="#contact">درخواست تماس مشاور</a>
       </li>
       <li>
+        <img class="feature-pic" src="/assets/img/school/classroom-5-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="کلاس درس دبیرستان آفرینش شیراز با دیوار سبز و نارنجی">
         <svg class="ic"><use href="#i-exam"/></svg><h3>آزمون و بسته‌ی آموزشی</h3>
         <p>چهار مرحله آزمون هماهنگ تستی و تشریحی در طول سال و کتاب‌های تمرین اختصاصی مدرسه، تا پیشرفت هر دانش‌آموز در طول سال دیده و دنبال شود.</p>
         <ol class="rounds" aria-label="چهار مرحله آزمون"><li>۱<small>مرحله</small></li><li>۲<small>مرحله</small></li><li>۳<small>مرحله</small></li><li>۴<small>مرحله</small></li></ol>
@@ -1755,7 +1777,7 @@ html.lenis, html.lenis body { height: auto; }
         </details>
         <details>
           <summary>دبیرستان آفرینش چه مدرسه‌ای است و کجای شیراز است؟<svg class="ic"><use href="#i-plus"/></svg></summary>
-          <p>دبیرستان غیردولتی آفرینش شیراز (که خیلی‌ها آن را مدرسه آفرینش، مدرسه غیردولتی آفرینش یا با نام قدیمی‌تر مدرسه‌های غیردولتی، «دبیرستان غیرانتفاعی آفرینش» می‌شناسند) یک دبیرستان پژوهش‌محور و پسرانه برای دوره اول متوسطه، پایه‌های هفتم، هشتم و نهم است. مدرسه از سال ۱۳۸۷ در چنچنه، خیابان نارون، نبش کوچه‌ی ۱۴ شیراز است و در میان مدرسه‌های غیردولتی شیراز با کلاس‌های ۱۵ تا ۱۷ نفره و کلاس‌های انتخابی پژوهشی، هنری، زبان و ورزشی شناخته می‌شود.</p>
+          <p>دبیرستان غیردولتی آفرینش شیراز (مدرسه آفرینش، دبیرستان غیرانتفاعی آفرینش) دبیرستانی پسرانه و پژوهش‌محور برای پایه‌های هفتم تا نهم است؛ از سال ۱۳۸۷ در چنچنه، خیابان نارون، نبش کوچه‌ی ۱۴.</p>
         </details>
         <details>
           <summary>کلاس‌های انتخابی چطور انتخاب می‌شوند؟<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -1779,7 +1801,7 @@ html.lenis, html.lenis body { height: auto; }
         </details>
         <details>
           <summary>دبیران آفرینش چه کسانی هستند؟<svg class="ic"><use href="#i-plus"/></svg></summary>
-          <p>نام، سمت و مدرک تحصیلی همه‌ی دبیران و کادر مدرسه در بخش <a href="#team">دبیران و کادر مدرسه</a> آمده است. ریاضی در دو درس حساب و هندسه و علوم در دو درس فیزیک‌-شیمی و زیست‌-زمین تدریس می‌شود.</p>
+          <p>نام، سمت و مدرک تحصیلی همه‌ی دبیران و کادر مدرسه در بخش <a href="#team">دبیران و کادر مدرسه</a> آمده است.</p>
         </details>
         <details>
           <summary>ساعت کاری دفتر مدرسه چیست؟<svg class="ic"><use href="#i-plus"/></svg></summary>

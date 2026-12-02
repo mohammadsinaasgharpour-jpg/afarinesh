@@ -9,9 +9,9 @@ const DIR = EN ? -1 : 1;
 
 initChrome();
 
-/* hero slideshow: four more school photos take turns over the first one. The layers are placed now, so the
+/* hero slideshow: more school photos take turns over the first one. The layers are placed now, so the
    hero's scroll drift moves them too; their pictures load only after the page has finished loading. */
-const HERO_SLIDES = ["yard", "classroom-1", "garden", "lab-doors"];
+const HERO_SLIDES = ["yard", "classroom-1", "garden", "classroom-7", "yard-2", "classroom-5", "lab-doors", "classroom-3"];
 (function heroSlideshow() {
   const first = $(".hero-media");
   // a slow cross-fade, not movement, so it also runs when the visitor asked for less motion
