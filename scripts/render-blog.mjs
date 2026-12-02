@@ -34,6 +34,8 @@ const cover = (a, size) => `/assets/img/blog/${a.slug}-${size}.webp`;
 const photo = (a, size) => `/assets/img/school/${a.image}-${size}.webp`;
 const coverAlt = (a) => `تصویر مطلب «${a.short || a.title}» در وبلاگ دبیرستان آفرینش شیراز`;
 
+const MIN_WORDS = 700;
+
 export function parseArticle(slug, src) {
   const m = src.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
   if (!m) throw new Error(`content/blog/${slug}.html has no <!--meta {...}--> block`);
@@ -41,10 +43,12 @@ export function parseArticle(slug, src) {
   for (const k of ["title", "description", "date", "lede", "category", "image", "imageAlt"]) if (!meta[k]) throw new Error(`${slug}: meta.${k} is missing`);
   if (!CATEGORIES[meta.category]) throw new Error(`${slug}: unknown category ${meta.category}`);
   if (!COVERS.has(meta.image)) throw new Error(`${slug}: unknown cover photo ${meta.image}`);
-  if (!existsSync(new URL(`public/assets/img/blog/${slug}-1280.webp`, root))) throw new Error(`${slug}: no cover; run npm run build:covers`);
   const body = src.slice(m[0].length).trim();
   const text = body.replace(/<[^>]+>/g, " ");
   const words = text.split(/\s+/).filter(Boolean).length;
+  // thin articles do not rank and do not help parents; the build refuses them
+  if (words < MIN_WORDS) throw new Error(`${slug}: ${words} words; an article needs at least ${MIN_WORDS}`);
+  if (!existsSync(new URL(`public/assets/img/blog/${slug}-1280.webp`, root))) throw new Error(`${slug}: no cover; run npm run build:covers`);
   const toc = [...body.matchAll(/<h2(?: id="([^"]+)")?>([\s\S]*?)<\/h2>/g)].map(([, id], i) => id || `s${i + 1}`);
   let n = 0;
   // every section heading gets an anchor, so the contents box and search results can link to it
@@ -206,6 +210,11 @@ ${related.length ? `  <section class="section related" aria-labelledby="rel-h">
 
 /** Before the first article is out: the blog says when it starts and which titles come first. */
 function upcomingList(upcoming) {
+  if (!upcoming.length) return `
+      <div class="blog-soon">
+        <p class="blog-soon-lead">مطالب تازه‌ی وبلاگ آفرینش به‌زودی منتشر می‌شود.</p>
+        <p class="blog-soon-cta">تا آن روز می‌توانید با <a href="/#approach">رویکرد آموزشی مدرسه</a>، <a href="/#team">دبیران</a> و <a href="/#faq">پرسش‌های پرتکرار</a> آشنا شوید یا <a href="/pre-registration">پیش‌ثبت‌نام</a> کنید.</p>
+      </div>`;
   return `
       <div class="blog-soon">
         <p class="blog-soon-lead">نخستین مطلب وبلاگ <b>${esc(upcoming[0].dateFa)}</b> منتشر می‌شود و از آن پس هر شنبه یک مطلب تازه.</p>
@@ -285,7 +294,7 @@ ${all.length ? `  <lastBuildDate>${new Date(`${all[0].date}T05:00:00Z`).toUTCStr
 export async function loadArticles() {
   const dir = new URL("content/blog/", root);
   const all = [];
-  for (const f of (await readdir(dir)).filter((n) => n.endsWith(".html"))) all.push(parseArticle(f.slice(0, -5), await readFile(new URL(f, dir), "utf8")));
+  for (const f of (await readdir(dir).catch(() => [])).filter((n) => n.endsWith(".html"))) all.push(parseArticle(f.slice(0, -5), await readFile(new URL(f, dir), "utf8")));
   return all.sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : x.slug.localeCompare(y.slug)));
 }
 

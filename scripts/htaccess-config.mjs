@@ -36,6 +36,9 @@ ErrorDocument 404 /404.html
   # /sitemap.xml is built on each request from the pages on the host (sitemap.php); ?page=N for large sites
   RewriteRule ^sitemap\\.xml$ sitemap.php [END,QSA]
 
+  # the first blog articles were withdrawn on 2026-12-02; their addresses go to the blog index
+  RewriteRule ^blog/(weekly-study-plan|choosing-school-shiraz)/?$ /blog/ [R=301,L]
+
   # /api/<name> runs api/<name>.php
   RewriteRule ^api/([a-z-]+)/?$ api/$1.php [L,QSA]
 
