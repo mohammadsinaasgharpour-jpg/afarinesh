@@ -223,8 +223,9 @@ function tilt(gsap) {
 
 /** The hero photo drifts a little slower than the page (wide screens only, about 8% of its height). */
 function heroDepth(gsap) {
-  const media = document.querySelector(".hero-media");
-  if (!media) return;
+  // the slideshow adds more photo layers; all of them drift together
+  const media = document.querySelectorAll(".hero-media");
+  if (!media.length) return;
   gsap.to(media, {
     yPercent: 8, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.4 },

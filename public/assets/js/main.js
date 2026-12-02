@@ -9,6 +9,50 @@ const DIR = EN ? -1 : 1;
 
 initChrome();
 
+/* hero slideshow: four more school photos take turns over the first one. The layers are placed now, so the
+   hero's scroll drift moves them too; their pictures load only after the page has finished loading. */
+const HERO_SLIDES = ["yard", "classroom-1", "garden", "lab-doors"];
+(function heroSlideshow() {
+  const first = $(".hero-media");
+  // a slow cross-fade, not movement, so it also runs when the visitor asked for less motion
+  if (!first || navigator.connection?.saveData) return;
+  const layers = HERO_SLIDES.map(() => {
+    const pic = document.createElement("picture");
+    pic.className = "hero-media hero-slide";
+    pic.setAttribute("aria-hidden", "true");
+    pic.append(Object.assign(document.createElement("img"), { alt: "", decoding: "async", sizes: "100vw" }));
+    return pic;
+  });
+  first.after(...layers);
+  const start = () => {
+    layers.forEach((pic, n) => {
+      const name = HERO_SLIDES[n];
+      Object.assign(pic.firstChild, { srcset: `/assets/img/school/${name}-640.webp 640w, /assets/img/school/${name}-1280.webp 1280w`, src: `/assets/img/school/${name}-1280.webp` });
+    });
+    const dots = document.createElement("div");
+    dots.className = "hero-dots";
+    dots.setAttribute("aria-hidden", "true");
+    dots.innerHTML = "<span></span>".repeat(layers.length + 1);
+    first.parentElement.append(dots);
+    let i = 0;
+    const show = () => {
+      layers.forEach((l, n) => l.classList.toggle("is-on", n + 1 === i));
+      [...dots.children].forEach((d, n) => d.classList.toggle("is-on", n === i));
+    };
+    show();
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(first.parentElement);
+    setInterval(() => {
+      if (!visible || document.hidden) return;
+      i = (i + 1) % (layers.length + 1);
+      show();
+    }, 5000);
+  };
+  const later = () => setTimeout(start, 1500);
+  if (document.readyState === "complete") later();
+  else addEventListener("load", later, { once: true });
+})();
+
 // The page is drawn first; the teachers section, the menu highlight and the callback form are set up when the
 // visitor starts using the page, so their work does not hold up the first seconds on phones.
 const whenIdle = (fn) => {
